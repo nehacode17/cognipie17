@@ -38,7 +38,6 @@
   <div class="user-greeting" id="userGreeting">Hello, Guest</div>
 
 
-  <p class="nav-label">Platform</p>
   <button class="nav-btn active" id="nav-home"        onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i>           <span>Home</span></button>
   <button class="nav-btn"        id="nav-blogs"       onclick="switchTab('blogs',this)"><i class="fa-solid fa-newspaper"></i>       <span>Blogs</span></button>
   <button class="nav-btn"        id="nav-events"      onclick="switchTab('events',this)"><i class="fa-solid fa-calendar-days"></i>   <span>Events</span></button>
@@ -49,11 +48,16 @@
   <button class="nav-btn" id="nav-academy"     onclick="switchTab('academy',this)"><i class="fa-solid fa-graduation-cap"></i>  <span>AI Academy</span></button>
   <button class="nav-btn" id="nav-projects"   onclick="switchTab('projects',this)"><i class="fa-solid fa-code"></i>            <span>Live Projects</span></button>
   <button class="nav-btn" id="nav-books"      onclick="switchTab('books',this)"><i class="fa-solid fa-book-open"></i>       <span>Books &amp; Courses</span></button>
+  <button class="nav-btn" id="nav-qatools"    onclick="switchTab('qatools',this)"><i class="fa-solid fa-screwdriver-wrench"></i><span>QA Tools</span></button>
   <button class="nav-btn" id="nav-newsletters"onclick="switchTab('newsletters',this)"><i class="fa-solid fa-envelope-open-text"></i><span>Newsletter</span></button>
+
+  <p class="nav-label" style="margin-top:8px;">Connect</p>
+  <button class="nav-btn" id="nav-contact"    onclick="switchTab('contact',this)"><i class="fa-solid fa-address-card"></i>   <span>Contact Us</span></button>
 
   <div id="admin-section" style="display:none;">
     <span class="nav-label">System</span>
-    <button class="nav-btn" id="nav-admin" onclick="switchTab('admin-hub',this)"><i class="fa-solid fa-microchip"></i><span>Admin</span></button>
+    <button class="nav-btn" id="nav-admin" onclick="switchTab('admin-hub',this)"><i class="fa-solid fa-shield-halved"></i><span>Admin Dashboard</span></button>
+    <button class="nav-btn" id="nav-studio" onclick="switchTab('content-studio',this)"><i class="fa-solid fa-pen-to-square"></i><span>Content Studio</span></button>
   </div>
 
   <div class="sidebar-footer">
@@ -63,18 +67,15 @@
     </button>
     
     <div class="identity-box" style="margin-bottom:20px;">
-      <label>Access Level</label>
-      <select id="roleSelect" onchange="toggleAdminView()">
-        <option value="guest">User / Creator</option>
-        <option value="admin">Root / Admin</option>
-      </select>
+      <label>Workspace access</label>
+      <div id="accountActions" style="display:grid;gap:8px;"></div>
     </div>
 
     <span class="nav-label">Socials</span>
     <div class="social-links">
       <a href="https://chat.whatsapp.com/" target="_blank" class="social-btn whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://discord.gg/" target="_blank" class="social-btn discord" title="Discord"><i class="fa-brands fa-discord"></i></a>
-      <a href="https://linkedin.com/company/cognipie" target="_blank" class="social-btn linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://discord.com/channels/@me" target="_blank" class="social-btn discord" title="Discord"><i class="fa-brands fa-discord"></i></a>
+      <a href="https://www.linkedin.com/in/cogni-pie-2280423bb/" target="_blank" class="social-btn linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       <a href="https://youtube.com/@cognipie" target="_blank" class="social-btn youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
     </div>
 
@@ -92,12 +93,12 @@
 
   <!-- ── HOME ── -->
   <div id="home" class="section active">
-    <div class="hero animate-up">
-      <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?q=80&w=2564&auto=format&fit=crop');"></div>
+    <div class="hero animate-up" id="homeHero" style="min-height:240px;padding:50px;">
+      <div class="hero-bg" id="homeHeroBg" style="background-image:url('https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?q=80&w=2564&auto=format&fit=crop');"></div>
       <div class="hero-content">
-        <p class="hero-eyebrow"><i class="fa-solid fa-circle-dot" style="color:var(--success);"></i> India's #1 QA Community Platform</p>
+        <p class="hero-eyebrow" id="homeHeroEyebrow"><i class="fa-solid fa-circle-dot" style="color:var(--success);"></i> <span id="homeHeroEyebrowText">India's #1 QA Community Platform</span></p>
         <h1><span id="typingText"></span><span class="cursor-blink">|</span></h1>
-        <p>Join 10,000+ software testing professionals learning, collaborating, and growing together. Master Test Automation, API Testing, Performance Testing, and more.</p>
+        <p id="homeHeroSubtext">Join 10,000+ software testing professionals learning, collaborating, and growing together. Master Test Automation, API Testing, Performance Testing, and more.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
           <button class="btn btn-gradient" onclick="switchTab('blogs',document.getElementById('nav-blogs'))"><i class="fa-solid fa-newspaper"></i> Read Blogs</button>
           <button class="btn btn-secondary" onclick="switchTab('events',document.getElementById('nav-events'))"><i class="fa-solid fa-calendar-days"></i> AI & QA Events</button>
@@ -107,22 +108,25 @@
       </div>
     </div>
 
-    <div class="stat-bar animate-up" style="animation-delay:.1s;">
-      <div class="stat-item"><span class="stat-num">10K+</span><span class="stat-label">QA Professionals</span></div>
-      <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Expert Blogs</span></div>
-      <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">Events Hosted</span></div>
-      <div class="stat-item"><span class="stat-num">95%</span><span class="stat-label">Placement Rate</span></div>
+    <div class="mission-vision-grid animate-up" style="animation-delay:.1s;">
+      <div class="mv-card">
+        <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3 id="missionTitle">Our Mission</h3>
+        <p id="missionBody"></p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3 id="visionTitle">Our Vision</h3>
+        <p id="visionBody"></p>
+      </div>
     </div>
-
-    <h2 class="section-header animate-up" style="animation-delay:.2s;"><i class="fa-solid fa-robot text-gradient"></i> AI & QA Featured Events</h2>
-    <div class="bento-grid animate-up" id="homeEvents" style="margin-bottom:50px;animation-delay:.25s;"></div>
 
     <h2 class="section-header animate-up" style="animation-delay:.3s;"><i class="fa-solid fa-fire text-gradient"></i> Latest Insights</h2>
     <div class="bento-grid animate-up" id="homeBlogs" style="margin-bottom:50px;animation-delay:.35s;"></div>
 
     <h2 class="section-header animate-up" style="margin-top:60px;animation-delay:.4s;"><i class="fa-solid fa-users text-gradient"></i> Join Our Free Community</h2>
     <div class="community-hub animate-up" style="animation-delay:.45s;">
-      <p style="font-size:1.05rem;color:var(--text-muted);margin-bottom:34px;max-width:640px;margin-left:auto;margin-right:auto;">India's most active QA community. 100% free. Learn, grow, and get placed with 10,000+ testing professionals.</p>
+      <p style="font-size:1.05rem;color:var(--text-muted);margin-bottom:34px;max-width:640px;margin-left:auto;margin-right:auto;">India's most active QA community. 100% free. Learn, grow, and get placed alongside fellow testing professionals.</p>
 
       <div class="benefit-grid" style="margin-bottom:48px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
         <div class="benefit-card">
@@ -132,7 +136,7 @@
         </div>
         <div class="benefit-card">
           <div class="benefit-icon"><i class="fa-solid fa-comments"></i></div>
-          <h3>10,000+ Network</h3>
+          <h3>Active Network</h3>
           <p>Connect with QA professionals, SDETs, and Lead Engineers across India.</p>
         </div>
         <div class="benefit-card">
@@ -146,15 +150,16 @@
         <p style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-bottom:20px;">→ Join us on your preferred platform</p>
         <div class="community-links">
           <a href="https://chat.whatsapp.com/" target="_blank" class="comm-btn whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-          <a href="https://discord.gg/" target="_blank" class="comm-btn discord"><i class="fa-brands fa-discord"></i> Discord</a>
+          <a href="https://discord.com/channels/@me" target="_blank" class="comm-btn discord"><i class="fa-brands fa-discord"></i> Discord</a>
           <a href="https://instagram.com/cognipie" target="_blank" class="comm-btn instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
-          <a href="https://linkedin.com/company/cognipie" target="_blank" class="comm-btn linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="https://www.linkedin.com/in/cogni-pie-2280423bb/" target="_blank" class="comm-btn linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
           <a href="https://youtube.com/@cognipie" target="_blank" class="comm-btn youtube"><i class="fa-brands fa-youtube"></i> YouTube</a>
         </div>
       </div>
     </div>
 
     <h2 class="section-header animate-up" style="margin-top:60px;animation-delay:.5s;"><i class="fa-solid fa-star text-gradient"></i> Success Stories</h2>
+    <div id="testimonialsAdminBar" style="margin-bottom:12px;"></div>
     <div class="testimonial-slider animate-up" style="animation-delay:.55s;margin-bottom:60px;padding:10px 0;">
       <div class="testimonial-track" id="testimonialTrack"></div>
       <div class="slider-dots" id="sliderDots"></div>
@@ -191,8 +196,9 @@
     <div class="filter-bar animate-up" style="animation-delay:.1s;">
       <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="blogSearch" placeholder="Search blogs..." oninput="filterBlogs()" style="margin:0;border:none;background:transparent;padding:0 10px;"></div>
       <div class="filter-tags" id="blogFilters"></div>
-      <button class="btn btn-gradient" style="padding:12px 20px;font-size:.9rem;" onclick="showGuestModal()"><i class="fa-solid fa-pen-nib"></i> Write a Blog</button>
+      <button class="btn btn-gradient" style="padding:12px 20px;font-size:.9rem;" onclick="startBlogSubmission()"><i class="fa-solid fa-pen-nib"></i> Write a Blog</button>
     </div>
+    <div id="blogAdminBar" style="margin-bottom:16px;"></div>
     <div class="bento-grid animate-up" id="blogContainer" style="animation-delay:.2s;"></div>
   </div>
 
@@ -205,7 +211,7 @@
         <p>Webinars, workshops, hackathons, and conferences — register, learn, and network.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
           <a href="https://chat.whatsapp.com/" target="_blank" class="btn btn-gradient"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-          <a href="https://discord.gg/" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-discord"></i> Discord</a>
+          <a href="https://discord.com/channels/@me" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-discord"></i> Discord</a>
         </div>
       </div>
     </div>
@@ -221,6 +227,7 @@
         <p>Enterprise-grade quality engineering services from expert QA consultants.</p>
       </div>
     </div>
+    <div id="servicesAdminBar" style="margin-bottom:16px;"></div>
     <div class="bento-grid animate-up" id="servicesContainer" style="animation-delay:.2s;"></div>
   </div>
 
@@ -233,6 +240,7 @@
         <p>Hand-curated job listings for QA professionals from freshers to lead engineers.</p>
       </div>
     </div>
+    <div id="careersAdminBar" style="margin-bottom:16px;"></div>
     <div class="animate-up" id="careersContainer" style="animation-delay:.2s;"></div>
   </div>
 
@@ -254,17 +262,20 @@
       <strong style="color:var(--text-main);">We teach live — no recordings.</strong>
       All Academy courses are delivered live to ensure maximum interaction and real-time doubt clearing.
     </div>
+    <div id="academyAdminBar" style="margin-bottom:16px;"></div>
     <div class="bento-grid animate-up" id="academyContainer" style="animation-delay:.2s;"></div>
   </div>
 
   <!-- ── LIVE PROJECTS ── -->
   <div id="projects" class="section">
     <h2 class="section-header animate-up"><i class="fa-solid fa-terminal text-gradient"></i> Live QA Projects</h2>
-    <p style="color:var(--text-muted);font-size:1rem;margin-bottom:36px;">Build your portfolio with real-world QA projects. Submit bug reports and test cases for senior engineer review.</p>
+    <p style="color:var(--text-muted);font-size:1rem;margin-bottom:20px;">Build your portfolio with real-world QA projects. Submit bug reports and test cases for senior engineer review.</p>
+    <div id="projectsAdminBar" style="margin-bottom:16px;"></div>
     <div class="bento-grid animate-up" id="projectsContainer" style="animation-delay:.1s;margin-bottom:60px;"></div>
 
     <h2 class="section-header animate-up" style="animation-delay:.2s;"><i class="fa-brands fa-github" style="color:var(--accent-2);"></i> Open Source QA Projects</h2>
-    <p style="color:var(--text-muted);font-size:.95rem;margin-bottom:28px;">Contribute to the tools you use every day. Start with a good-first-issue and build your open source profile.</p>
+    <p style="color:var(--text-muted);font-size:.95rem;margin-bottom:16px;">Contribute to the tools you use every day. Start with a good-first-issue and build your open source profile.</p>
+    <div id="ossAdminBar" style="margin-bottom:16px;"></div>
     <div class="bento-grid animate-up" id="ossContainer" style="animation-delay:.25s;margin-bottom:50px;"></div>
 
     <h2 class="section-header animate-up" style="animation-delay:.3s;"><i class="fa-solid fa-upload" style="color:var(--accent-3);"></i> Submit Your Work</h2>
@@ -282,8 +293,55 @@
   <!-- ── BOOKS & COURSES ── -->
   <div id="books" class="section">
     <h2 class="section-header animate-up"><i class="fa-solid fa-book-open text-gradient"></i> Books & Courses</h2>
-    <div class="filter-tags animate-up" id="bookFilters" style="margin-bottom:36px;animation-delay:.1s;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:36px;">
+      <div class="filter-tags animate-up" id="bookFilters" style="margin-bottom:0;animation-delay:.1s;"></div>
+      <div id="booksAdminBar"></div>
+    </div>
     <div class="bento-grid animate-up" id="booksContainer" style="animation-delay:.2s;"></div>
+  </div>
+
+  <!-- ── QA TOOLS (public read-only, admin-managed) ── -->
+  <div id="qatools" class="section">
+    <div class="hero animate-up" style="min-height:220px;padding:50px;">
+      <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=2564&auto=format&fit=crop');"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow"><i class="fa-solid fa-screwdriver-wrench"></i> QA Toolbox</p>
+        <h1>Tools <span class="text-gradient">QA Teams Rely On</span></h1>
+        <p>A curated directory of automation, API, performance, mobile, and quality-engineering tools — maintained by the CogniPie team.</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+      <div class="filter-tags animate-up" id="qaToolFilters" style="margin-bottom:0;animation-delay:.1s;"></div>
+      <div id="qaToolsAdminBar"></div>
+    </div>
+    <div class="bento-grid animate-up" id="qaToolsContainer" style="animation-delay:.2s;"></div>
+  </div>
+
+  <!-- ── CONTACT US ── -->
+  <div id="contact" class="section">
+    <div class="hero animate-up" style="min-height:200px;padding:50px;">
+      <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=2564&auto=format&fit=crop');"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow"><i class="fa-solid fa-address-card"></i> We'd love to hear from you</p>
+        <h1>Contact <span class="text-gradient">CogniPie</span></h1>
+        <p>Questions about membership, services, or partnerships? Reach out — a real person replies within 24 hours.</p>
+      </div>
+    </div>
+    <div class="contact-grid animate-up" style="animation-delay:.15s;">
+      <div class="glass-panel">
+        <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:18px;">Send a message</h3>
+        <form id="contactForm" onsubmit="submitContactForm(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <input type="text" id="cName" placeholder="Your Name" required style="margin:0;">
+            <input type="email" id="cEmail" placeholder="Email" required style="margin:0;">
+          </div>
+          <input type="text" id="cSubject" placeholder="Subject">
+          <textarea id="cMessage" rows="4" placeholder="How can we help?" required></textarea>
+          <button class="btn btn-gradient" type="submit" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+      <div class="glass-panel" id="contactInfoPanel"></div>
+    </div>
   </div>
 
   <!-- ── NEWSLETTERS ── -->
@@ -306,18 +364,48 @@
     </div>
 
     <h2 class="section-header animate-up" style="animation-delay:.2s;"><i class="fa-solid fa-layer-group" style="color:var(--accent-3);"></i> Past Editions</h2>
+    <div id="newslettersAdminBar" style="margin-bottom:16px;"></div>
     <div class="animate-up" id="newslettersContainer" style="animation-delay:.25s;"></div>
   </div>
 
   <!-- ── ADMIN ── -->
   <div id="admin-hub" class="section">
-    <h2 class="section-header animate-up"><i class="fa-solid fa-server" style="color:var(--accent-3);"></i> Admin Dashboard</h2>
+    <div class="admin-heading animate-up">
+      <div><p class="eyebrow">Community operations</p><h2 class="section-header"><i class="fa-solid fa-shield-halved" style="color:var(--accent-3);"></i> Admin Dashboard</h2></div>
+      <button class="btn btn-secondary" onclick="logoutAdmin()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</button>
+    </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:50px;" class="animate-up">
       <div class="stat-card"><div class="stat-bar-top" style="background:var(--success);"></div><h4>Published</h4><div id="statApproved">0</div></div>
       <div class="stat-card"><div class="stat-bar-top" style="background:var(--accent-1);"></div><h4>Review Queue</h4><div id="statPending">0</div></div>
       <div class="stat-card"><div class="stat-bar-top" style="background:var(--accent-3);"></div><h4>Feedback Required</h4><div id="statRejected">0</div></div>
     </div>
+    <div class="admin-tabs animate-up" style="animation-delay:.15s;">
+      <button class="tag-btn active" id="adminTabUsers" onclick="setAdminQueue('users')">Member approvals <span id="memberQueueCount"></span></button>
+      <button class="tag-btn" id="adminTabBlogs" onclick="setAdminQueue('blogs')">Blog approvals <span id="blogQueueCount"></span></button>
+    </div>
     <div class="bento-grid animate-up" id="adminQueueContainer" style="animation-delay:.2s;"></div>
+  </div>
+
+  <!-- ── ADMIN CONTENT STUDIO ── -->
+  <div id="content-studio" class="section">
+    <div class="admin-heading animate-up">
+      <div><p class="eyebrow">Manage every page, no code required</p><h2 class="section-header"><i class="fa-solid fa-pen-to-square" style="color:var(--accent-2);"></i> Content Studio</h2></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="cmsImportPrompt()"><i class="fa-solid fa-file-import"></i> Import JSON</button>
+        <button class="btn btn-secondary" onclick="cmsExportJson()"><i class="fa-solid fa-file-code"></i> Export JSON</button>
+        <button class="btn btn-gradient" onclick="cmsExportDataJs()"><i class="fa-solid fa-download"></i> Export data.js</button>
+      </div>
+    </div>
+    <div class="note-banner animate-up" style="animation-delay:.1s;">
+      <i class="fa-solid fa-circle-info"></i>
+      Edits below save instantly to <strong>this browser</strong> so you can preview and QA every change live. When you're happy, click <strong>Export data.js</strong> and replace <code>assets/js/data.js</code> in the project, then commit &amp; push — that's what makes changes visible to every visitor on a static site with no backend.
+      <button class="btn-action btn-danger" style="margin-left:auto;" onclick="cmsResetToDefaults()"><i class="fa-solid fa-rotate-left"></i> Reset to defaults</button>
+    </div>
+    <div class="studio-shell animate-up" style="animation-delay:.15s;">
+      <div class="studio-nav" id="studioNav"></div>
+      <div class="studio-body" id="studioBody"></div>
+      <div class="studio-panel" id="studioPanel"></div>
+    </div>
   </div>
 
 </main>
@@ -346,6 +434,27 @@
   </div>
 </div>
 
+<!-- SIGNUP (required to read blogs) -->
+<div class="modal-overlay" id="signupModal" onclick="closeSignupModal()">
+  <div class="modal-box signup-modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeSignupModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div class="modal-icon-box" style="background:linear-gradient(135deg,var(--accent-1),var(--accent-2));"><i class="fa-solid fa-newspaper"></i></div>
+      <h3 style="font-size:1.5rem;font-weight:800;">Sign up to read blogs</h3>
+      <p id="signupIntroText" style="color:var(--text-muted);margin-top:8px;font-size:.9rem;">Create a free account to unlock full articles.</p>
+    </div>
+    <div id="googleSignInHost" class="google-signin-host"></div>
+    <div id="signupDivider" class="signup-divider"><span>or sign up with email</span></div>
+    <form id="signupForm" onsubmit="submitSignupForm(event)">
+      <input type="text" id="signupName" placeholder="Full name" required autocomplete="name">
+      <input type="email" id="signupEmail" placeholder="Email address" required autocomplete="email">
+      <input type="password" id="signupPassword" placeholder="Password (min. 6 characters)" required minlength="6" autocomplete="new-password">
+      <input type="password" id="signupPasswordConfirm" placeholder="Confirm password" required minlength="6" autocomplete="new-password">
+      <button class="btn btn-gradient" type="submit" style="width:100%;margin-top:4px;"><i class="fa-solid fa-user-plus"></i> Create account</button>
+    </form>
+  </div>
+</div>
+
 <!-- GUEST BLOG MODAL -->
 <div class="modal-overlay" id="guestModal" onclick="closeModal('guestModal')">
   <div class="modal-box" style="max-width:500px;" onclick="event.stopPropagation()">
@@ -362,6 +471,34 @@
       </a>
       <p style="color:var(--text-muted);font-size:.82rem;margin-top:12px;">Include your name, bio, and article draft. We review within 5 business days.</p>
     </div>
+  </div>
+</div>
+
+<!-- BLOG SUBMISSION -->
+<div class="modal-overlay" id="blogSubmitModal" onclick="closeModal('blogSubmitModal')">
+  <div class="modal-box" style="max-width:680px;max-height:88vh;overflow-y:auto;" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('blogSubmitModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div style="margin-bottom:20px;">
+      <div class="modal-icon-box" style="background:linear-gradient(135deg,var(--accent-1),var(--accent-2));"><i class="fa-solid fa-pen-nib"></i></div>
+      <h3 style="font-size:1.5rem;font-weight:800;">Share your QA knowledge</h3>
+      <p style="color:var(--text-muted);margin-top:8px;font-size:.9rem;">Your article will be sent to the community review queue. You can keep improving it after feedback.</p>
+    </div>
+    <form id="blogSubmitForm" onsubmit="submitCommunityBlog(event)">
+      <input type="text" id="blogTitle" placeholder="Article title" required maxlength="120">
+      <select id="blogCategory" required><option value="">Select a topic</option><option>Automation</option><option>API Testing</option><option>Performance Testing</option><option>AI in QA</option><option>Career Growth</option></select>
+      <textarea id="blogExcerpt" rows="2" placeholder="Short introduction — this appears on the blog card" required maxlength="220"></textarea>
+      <textarea id="blogContent" rows="8" placeholder="Write your article here. Clear examples and practical takeaways work best." required minlength="120"></textarea>
+      <button class="btn btn-gradient" type="submit" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Submit for review</button>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal-overlay" id="adminLoginModal" onclick="closeModal('adminLoginModal')">
+  <div class="modal-box" style="max-width:440px;" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('adminLoginModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div style="text-align:center;margin-bottom:22px;"><div class="modal-icon-box" style="background:linear-gradient(135deg,#7c3aed,#db2777);"><i class="fa-solid fa-shield-halved"></i></div><h3 style="font-size:1.5rem;font-weight:800;">Admin sign in</h3><p style="color:var(--text-muted);margin-top:7px;font-size:.9rem;">Manage approvals and keep the community trusted.</p></div>
+    <form id="adminLoginForm" onsubmit="submitAdminLogin(event)"><input type="email" id="adminEmail" placeholder="Admin email" required autocomplete="username"><input type="password" id="adminPassword" placeholder="Password" required autocomplete="current-password"><button class="btn btn-gradient" type="submit" style="width:100%;"><i class="fa-solid fa-lock"></i> Sign in securely</button></form>
   </div>
 </div>
 
@@ -423,6 +560,7 @@
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/script.js"></script>
 </body>

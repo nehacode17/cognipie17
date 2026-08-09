@@ -348,9 +348,9 @@ Choose Playwright for large-scale enterprise automation with cross-browser and m
 
   /* ─── TESTIMONIALS ─── */
   testimonials: [
-    { name:"Priya Menon", role:"QA Lead @ Flipkart", text:"CogniPie transformed my career. The live projects gave me real portfolio pieces that impressed every interviewer. Placed in 3 months!", img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop&crop=face", achievement:"Placed at ₹16 LPA" },
-    { name:"Arjun Reddy", role:"SDET @ Razorpay", text:"The API Testing Masterclass was the best ₹499 I've ever spent. Industry-current content and unmatched community support.", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop&crop=face", achievement:"Promoted to SDET in 6 months" },
-    { name:"Sneha Krishnan", role:"Performance Engineer @ Juspay", text:"As a career switcher with no IT background, CogniPie's structured blogs and mentorship gave me the confidence to land my first QA role.", img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop&crop=face", achievement:"Career switch in 4 months" }
+    { name:"Priya Menon", role:"QA Lead", text:"CogniPie transformed my career. The live projects gave me real portfolio pieces that impressed every interviewer. Placed in 3 months!", img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop&crop=face", achievement:"Placed at ₹16 LPA" },
+    { name:"Arjun Reddy", role:"SDET", text:"The API Testing Masterclass was the best ₹499 I've ever spent. Industry-current content and unmatched community support.", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop&crop=face", achievement:"Promoted to SDET in 6 months" },
+    { name:"Sneha Krishnan", role:"Performance Engineer", text:"As a career switcher with no IT background, CogniPie's structured blogs and mentorship gave me the confidence to land my first QA role.", img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop&crop=face", achievement:"Career switch in 4 months" }
   ],
 
   /* ─── NEWSLETTERS (grouped by month) ─── */
@@ -421,5 +421,141 @@ Choose Playwright for large-scale enterprise automation with cross-browser and m
         { type:"paragraph", text:"We're launching 4 new courses this year, doubling our live project offerings, and hosting India's first dedicated QA Summit in Bengaluru. Stay tuned — 2026 is going to be big!" }
       ]
     }
-  ]
+  ],
+
+  /* ─── QA TOOLS (admin-managed, read-only to public) ─── */
+  qaTools: [
+    {
+      id: 1,
+      name: "Selenium",
+      url: "https://www.selenium.dev/",
+      category: "Web Automation",
+      icon: "fa-robot",
+      color: "#43B02A",
+      description: "Selenium is the original and still most widely used open-source framework for automating web browsers. It provides a WebDriver API that lets you script real user interactions — clicks, form fills, navigation — across Chrome, Firefox, Edge, and Safari, in languages including Java, Python, C#, and JavaScript. Its biggest strength is ecosystem maturity: two decades of community plugins, integrations with every major CI/CD tool, and a Selenium Grid for running tests in parallel across machines and browsers. It has a steeper learning curve than newer tools and can be slower and more brittle with dynamic UIs unless paired with good wait strategies and page object design. Most large enterprises with existing Java or .NET automation suites standardize on Selenium because of this maturity and vendor-neutral support, even as teams increasingly evaluate Playwright or Cypress for new projects requiring faster, more reliable test execution."
+    },
+    {
+      id: 2,
+      name: "Playwright",
+      url: "https://playwright.dev/",
+      category: "Web Automation",
+      icon: "fa-theater-masks",
+      color: "#2D9CDB",
+      description: "Playwright is Microsoft's modern, open-source end-to-end testing framework for web applications, supporting Chromium, Firefox, and WebKit from a single API in JavaScript, TypeScript, Python, Java, or .NET. It was built specifically to solve Selenium's pain points: auto-waiting for elements removes most flakiness, a single browser binary install replaces manual driver management, and built-in tracing, video capture, and a UI mode make debugging failed tests dramatically faster. Native support for parallel execution, mobile emulation, network interception, and multi-tab/multi-origin scenarios make it well suited to modern single-page applications. Because it ships as one package with no separate driver downloads and integrates cleanly with GitHub Actions and most CI systems, teams starting new automation projects in 2024 onward have increasingly chosen Playwright over Selenium for its speed and reliability, while Selenium remains dominant in legacy codebases."
+    },
+    {
+      id: 3,
+      name: "Cypress",
+      url: "https://www.cypress.io/",
+      category: "Web Automation",
+      icon: "fa-bug",
+      color: "#17202C",
+      description: "Cypress is a JavaScript-based end-to-end testing tool that runs directly inside the browser alongside the application under test, rather than driving it remotely like Selenium or Playwright. This architecture gives it fast, reliable execution with automatic waiting, real-time reloading as you write tests, and time-travel debugging that lets you inspect the DOM at every step of a failed run. It is especially popular with front-end teams already working in JavaScript or TypeScript frameworks like React, Vue, and Angular, since tests live in the same repo and language as the app. Its main limitation is browser support — it historically favored Chromium-based browsers and multi-tab or multi-domain testing requires extra configuration, though recent versions have added WebKit and Firefox support. Cypress is a strong choice for component and integration testing on modern JavaScript-heavy web apps where developer experience and fast feedback loops matter most."
+    },
+    {
+      id: 4,
+      name: "Postman",
+      url: "https://www.postman.com/",
+      category: "API Testing",
+      icon: "fa-plug",
+      color: "#FF6C37",
+      description: "Postman is the industry-standard tool for designing, testing, and documenting APIs. It lets QA engineers build requests visually, organize them into collections, chain requests together with variables and scripts, and run entire test suites with assertions on status codes, response bodies, and headers using its built-in JavaScript-based test runner. Environments let the same collection run against dev, staging, and production with different variables, and the Newman CLI lets those same collections execute inside CI/CD pipelines for automated regression testing. Postman also supports mock servers for testing against APIs that don't exist yet, and API documentation that stays in sync with your requests. For QA teams moving toward API-first, shift-left testing strategies, Postman is usually the first tool introduced because of its low learning curve, strong team-collaboration features via shared workspaces, and wide adoption meaning most new hires already know it."
+    },
+    {
+      id: 5,
+      name: "Apache JMeter",
+      url: "https://jmeter.apache.org/",
+      category: "Performance Testing",
+      icon: "fa-gauge-high",
+      color: "#D22128",
+      description: "Apache JMeter is a free, open-source Java application for load, stress, and performance testing of web applications, APIs, databases, and more. Built through a GUI where you assemble thread groups, samplers, and listeners, it can simulate anywhere from a handful to thousands of concurrent virtual users hitting your system, then report on response times, throughput, and error rates. Its protocol support is broad — HTTP/S, JDBC, SOAP, FTP, and more — which makes it a good fit for legacy enterprise systems that need cross-protocol coverage rather than pure HTTP microservices testing. JMeter test plans can also run headless from the command line for CI integration, and results can be piped into Grafana for live dashboards. Compared to newer tools like k6, JMeter's GUI is friendlier for testers who prefer visual configuration over writing scripts, but it consumes more memory per virtual user, which limits how far a single machine can scale it."
+    },
+    {
+      id: 6,
+      name: "k6",
+      url: "https://k6.io/",
+      category: "Performance Testing",
+      icon: "fa-bolt",
+      color: "#7D64FF",
+      description: "k6 is a modern, open-source load testing tool built by Grafana Labs, designed for developers and QA engineers who prefer writing test scripts in JavaScript rather than configuring a GUI. Its Go-based engine is far more resource-efficient than JMeter, letting a single machine simulate far more virtual users, which makes it well suited to cloud-native and microservices architectures. Test scripts are plain JavaScript files that live in version control alongside application code, making k6 a natural fit for CI/CD pipelines and shift-left performance testing practices. Built-in checks and thresholds let you fail a pipeline automatically if response times or error rates exceed defined limits, and native integrations with Grafana and InfluxDB provide real-time dashboards during a test run. k6 doesn't support as many protocols as JMeter — it focuses primarily on HTTP, WebSocket, and gRPC — so JMeter is still preferred for testing legacy or protocol-diverse enterprise systems."
+    },
+    {
+      id: 7,
+      name: "Appium",
+      url: "https://appium.io/",
+      category: "Mobile Testing",
+      icon: "fa-mobile-screen-button",
+      color: "#7C4DFF",
+      description: "Appium is the leading open-source framework for automating native, hybrid, and mobile web applications on both iOS and Android using a single WebDriver-compatible API. It supports writing tests in Java, Python, JavaScript, C#, and other languages, and integrates with the same automation frameworks testers already use for the web (like Selenium-based POM patterns), so mobile QA doesn't require an entirely separate skill set. Appium 2.0 introduced a driver and plugin architecture, letting teams add support for specific platforms like Flutter or Windows apps without bloating the core framework. Because it drives apps the same way a real user would — no source code modification required — it works against production builds as well as debug builds. Appium tests can be run on real device farms or cloud services like BrowserStack and Sauce Labs for coverage across device models and OS versions, which is essential for consumer apps supporting a fragmented Android ecosystem."
+    },
+    {
+      id: 8,
+      name: "BrowserStack",
+      url: "https://www.browserstack.com/",
+      category: "Cross-Browser & Device Cloud",
+      icon: "fa-cloud",
+      color: "#FF6F00",
+      description: "BrowserStack is a cloud-based testing platform that gives QA teams instant access to thousands of real browser and real mobile device combinations without maintaining an in-house device lab. It supports both manual, interactive testing (opening a live browser session in the exact OS/browser version you need) and automated testing by plugging into existing Selenium, Playwright, Cypress, or Appium test suites — your existing scripts just point at BrowserStack's grid instead of local browsers. This is especially valuable for consumer-facing products that must support a wide matrix of older browser versions, specific iOS/Android device models, and screen sizes that would be impractical to buy and maintain physically. Features like visual regression testing, accessibility testing, and detailed session logs (network, console, video recording) help teams debug cross-environment issues quickly. The main trade-off versus running tests locally is cost and network latency, but for release-gate cross-browser coverage it remains an industry standard."
+    },
+    {
+      id: 9,
+      name: "TestRail",
+      url: "https://www.testrail.com/",
+      category: "Test Management",
+      icon: "fa-list-check",
+      color: "#4CAF50",
+      description: "TestRail is a dedicated test case management tool used to plan, organize, execute, and report on both manual and automated testing efforts. Instead of tracking test cases in spreadsheets, QA teams structure them into suites and milestones, link them to requirements and Jira tickets, and record pass/fail results with screenshots and comments during execution. Its reporting dashboards give managers visibility into test coverage, execution progress toward a release, and historical pass-rate trends across sprints — information that's difficult to extract reliably from ad hoc spreadsheets. TestRail integrates with automation frameworks via API so that automated test results (from Selenium, Playwright, or JUnit/TestNG suites) can be pushed in automatically alongside manually executed cases, giving one unified view of quality for a release. It's most valuable for teams managing large regression suites across multiple releases or products, where traceability between requirements, test cases, and defects becomes hard to maintain manually."
+    },
+    {
+      id: 10,
+      name: "SonarQube",
+      url: "https://www.sonarsource.com/products/sonarqube/",
+      category: "Code Quality",
+      icon: "fa-magnifying-glass-chart",
+      color: "#4E9BCD",
+      description: "SonarQube is a static code analysis platform that scans source code for bugs, security vulnerabilities, and code smells before they ever reach production, across 30+ languages including Java, JavaScript, Python, and C#. While not a testing tool in the traditional sense, it's a core part of a modern quality engineering stack: it runs automatically on every pull request or CI build, blocking merges that fall below defined quality gates for test coverage, duplicated code, or security hotspots. QA and DevOps teams use it to shift quality checks left, catching issues at code-review time rather than during manual testing or, worse, after release. Its dashboards track code quality trends over time per project and team, which is useful for justifying technical debt cleanup. SonarQube pairs naturally with unit and integration test coverage reports (from tools like JaCoCo or Istanbul) to give a fuller picture of both how much code is tested and how healthy that code actually is."
+    }
+  ],
+
+  /* ─── HOME HERO (admin-managed) ─── */
+  hero: {
+    eyebrow: "India's #1 QA Community Platform",
+    phrases: [
+      "Empowering the Next Generation of QA.",
+      "Master Test Automation.",
+      "Ace API Testing.",
+      "Build Your QA Career.",
+      "Grow with the QA Community."
+    ],
+    subtext: "Join 10,000+ software testing professionals learning, collaborating, and growing together. Master Test Automation, API Testing, Performance Testing, and more.",
+    bgImage: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?q=80&w=2564&auto=format&fit=crop"
+  },
+
+  /* ─── HOME STATS (admin-managed, currently unused on Home — see mission below) ─── */
+  stats: [
+    { num: "10K+", label: "QA Professionals" },
+    { num: "200+", label: "Expert Blogs" },
+    { num: "50+", label: "Events Hosted" },
+    { num: "95%", label: "Placement Rate" }
+  ],
+
+  /* ─── MISSION & VISION (admin-managed) ─── */
+  mission: {
+    missionTitle: "Our Mission",
+    missionBody: "To give every QA professional — from fresher to lead engineer — a single, always-free home to learn practical testing skills, share real-world knowledge, and grow their career without gatekeeping or paywalls. We do this through peer-written blogs, hands-on live projects, curated tools, and a community that answers real questions from people who've solved them before.",
+    visionTitle: "Our Vision",
+    visionBody: "A world where software quality is built by a connected, well-supported community — not left as an afterthought. We want CogniPie to be the place testers turn to first: to learn the next skill, find the next opportunity, and help the next person just starting out, so quality engineering keeps getting better as a craft and as a career."
+  },
+
+  /* ─── CONTACT INFO (admin-managed) ─── */
+  contact: {
+    email: "hello@cognipie.com",
+    phone: "+91 98765 43210",
+    address: "Bengaluru, Karnataka, India",
+    whatsapp: "https://chat.whatsapp.com/",
+    discord: "https://discord.com/channels/@me",
+    linkedin: "https://www.linkedin.com/in/cogni-pie-2280423bb/",
+    youtube: "https://youtube.com/@cognipie",
+    instagram: "https://instagram.com/cognipie"
+  }
 };
